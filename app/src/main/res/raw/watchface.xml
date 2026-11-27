@@ -2,150 +2,180 @@
 <!-- Neon HUD - Watch Face Format v2 (Wear OS 5), 450x450 -->
 <WatchFace width="450" height="450">
   <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <UserConfigurations>
+    <ColorConfiguration id="primaryColor" displayName="primary_color_label" defaultValue="0">
+      <ColorOption id="0" displayName="color_cyan" colors="#4FF5F0"/>
+      <ColorOption id="1" displayName="color_red" colors="#FF4034"/>
+      <ColorOption id="2" displayName="color_orange" colors="#FF9500"/>
+      <ColorOption id="3" displayName="color_yellow" colors="#FFD60A"/>
+      <ColorOption id="4" displayName="color_green" colors="#39FF78"/>
+      <ColorOption id="5" displayName="color_lime" colors="#B6FF3B"/>
+      <ColorOption id="6" displayName="color_blue" colors="#3D8BFF"/>
+      <ColorOption id="7" displayName="color_purple" colors="#B266FF"/>
+      <ColorOption id="8" displayName="color_pink" colors="#FF4FB8"/>
+      <ColorOption id="9" displayName="color_white" colors="#F0F0F0"/>
+    </ColorConfiguration>
+    <ColorConfiguration id="accentColor" displayName="accent_color_label" defaultValue="1">
+      <ColorOption id="0" displayName="color_cyan" colors="#4FF5F0"/>
+      <ColorOption id="1" displayName="color_red" colors="#FF4034"/>
+      <ColorOption id="2" displayName="color_orange" colors="#FF9500"/>
+      <ColorOption id="3" displayName="color_yellow" colors="#FFD60A"/>
+      <ColorOption id="4" displayName="color_green" colors="#39FF78"/>
+      <ColorOption id="5" displayName="color_lime" colors="#B6FF3B"/>
+      <ColorOption id="6" displayName="color_blue" colors="#3D8BFF"/>
+      <ColorOption id="7" displayName="color_purple" colors="#B266FF"/>
+      <ColorOption id="8" displayName="color_pink" colors="#FF4FB8"/>
+      <ColorOption id="9" displayName="color_white" colors="#F0F0F0"/>
+    </ColorConfiguration>
+  </UserConfigurations>
   <Scene backgroundColor="#FF000000">
 
     <!-- ============================== MODALITA' ATTIVA ============================== -->
     <Group name="interactive" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
 
-      <PartImage x="0" y="0" width="450" height="450"><Image resource="background"/></PartImage>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.primaryColor]"><Image resource="bg_primary"/></PartImage>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accentColor]"><Image resource="bg_accent"/></PartImage>
 
       <!-- Anelli: alone + tratto pieno (0 gradi = ore 12, apertura in basso) -->
-      <PartDraw x="0" y="0" width="450" height="450">
+      <!-- aloni (semitrasparenti) -->
+      <PartDraw x="0" y="0" width="450" height="450" alpha="85">
         <!-- batteria 0-100% -->
         <Arc centerX="116" centerY="126" width="71" height="71" startAngle="225" endAngle="495">
           <Transform target="endAngle" value="225 + 270 * clamp([BATTERY_PERCENT], 0, 100) / 100.0"/>
-          <Stroke color="#554FF5F0" thickness="15" cap="ROUND"/>
-        </Arc>
-        <Arc centerX="116" centerY="126" width="71" height="71" startAngle="225" endAngle="495">
-          <Transform target="endAngle" value="225 + 270 * clamp([BATTERY_PERCENT], 0, 100) / 100.0"/>
-          <Stroke color="#FF4FF5F0" thickness="9" cap="ROUND"/>
+          <Stroke color="[CONFIGURATION.primaryColor]" thickness="15" cap="ROUND"/>
         </Arc>
         <!-- battito 0-200 bpm -->
         <Arc centerX="225" centerY="94" width="92" height="92" startAngle="225" endAngle="495">
           <Transform target="endAngle" value="225 + 270 * clamp([HEART_RATE], 0, 200) / 200.0"/>
-          <Stroke color="#55FF4034" thickness="16" cap="ROUND"/>
+          <Stroke color="[CONFIGURATION.accentColor]" thickness="16" cap="ROUND"/>
+        </Arc>
+      </PartDraw>
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Arc centerX="116" centerY="126" width="71" height="71" startAngle="225" endAngle="495">
+          <Transform target="endAngle" value="225 + 270 * clamp([BATTERY_PERCENT], 0, 100) / 100.0"/>
+          <Stroke color="[CONFIGURATION.primaryColor]" thickness="9" cap="ROUND"/>
         </Arc>
         <Arc centerX="225" centerY="94" width="92" height="92" startAngle="225" endAngle="495">
           <Transform target="endAngle" value="225 + 270 * clamp([HEART_RATE], 0, 200) / 200.0"/>
-          <Stroke color="#FFFF4034" thickness="10" cap="ROUND"/>
+          <Stroke color="[CONFIGURATION.accentColor]" thickness="10" cap="ROUND"/>
         </Arc>
         <!-- barre calorie / distanza (piene a 10.000 passi) -->
         <RoundRectangle x="102" y="363" width="178" height="5" cornerRadiusX="2.5" cornerRadiusY="2.5">
           <Transform target="width" value="178 * clamp([STEP_COUNT] / 10000.0, 0, 1)"/>
-          <Fill color="#FFFF4034"/>
+          <Fill color="[CONFIGURATION.accentColor]"/>
         </RoundRectangle>
         <RoundRectangle x="122" y="398" width="158" height="5" cornerRadiusX="2.5" cornerRadiusY="2.5">
           <Transform target="width" value="158 * clamp([STEP_COUNT] / 10000.0, 0, 1)"/>
-          <Fill color="#FFFF4034"/>
+          <Fill color="[CONFIGURATION.accentColor]"/>
         </RoundRectangle>
       </PartDraw>
 
       <!-- Batteria % -->
       <PartText x="76" y="106" width="80" height="38">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="27" color="#FF4FF5F0"><Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="27" color="[CONFIGURATION.primaryColor]"><Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
       </PartText>
 
       <!-- Battito (mostra due trattini finché non c'è una misura) -->
       <PartText x="170" y="68" width="110" height="50">
         <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 255 : 0"/>
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="36" color="#FFFF4034"><Template>%d<Parameter expression="round([HEART_RATE])"/></Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="36" color="[CONFIGURATION.accentColor]"><Template>%d<Parameter expression="round([HEART_RATE])"/></Template></Font></Text>
       </PartText>
       <PartText x="170" y="68" width="110" height="50">
         <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 0 : 255"/>
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="36" color="#FFFF4034"><Template>--</Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="36" color="[CONFIGURATION.accentColor]"><Template>--</Template></Font></Text>
       </PartText>
 
       <!-- Passi -->
       <PartText x="267" y="98" width="130" height="46">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="34" color="#FFD2FFFC"><Template>%d<Parameter expression="[STEP_COUNT]"/></Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="34" color="#FFEEEEEE"><Template>%d<Parameter expression="[STEP_COUNT]"/></Template></Font></Text>
       </PartText>
 
       <!-- Ora hh : mm : ss (caselle fisse, le cifre non ballano) -->
       <PartText x="72" y="196" width="110" height="110">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="84" color="#FF4FF5F0"><Template>%02d<Parameter expression="[HOUR_0_23]"/></Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="84" color="[CONFIGURATION.primaryColor]"><Template>%02d<Parameter expression="[HOUR_0_23]"/></Template></Font></Text>
       </PartText>
       <PartText x="161" y="200" width="30" height="94">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="70" color="#FF4FF5F0"><Template>:</Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="70" color="[CONFIGURATION.primaryColor]"><Template>:</Template></Font></Text>
       </PartText>
       <PartText x="170" y="196" width="110" height="110">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="84" color="#FF4FF5F0"><Template>%02d<Parameter expression="[MINUTE]"/></Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="84" color="[CONFIGURATION.primaryColor]"><Template>%02d<Parameter expression="[MINUTE]"/></Template></Font></Text>
       </PartText>
       <PartText x="259" y="200" width="30" height="94">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="70" color="#FF4FF5F0"><Template>:</Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="70" color="[CONFIGURATION.primaryColor]"><Template>:</Template></Font></Text>
       </PartText>
       <PartText x="268" y="196" width="110" height="110">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="84" color="#FF4FF5F0"><Template>%02d<Parameter expression="[SECOND]"/></Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="84" color="[CONFIGURATION.primaryColor]"><Template>%02d<Parameter expression="[SECOND]"/></Template></Font></Text>
       </PartText>
 
       <!-- Data: GIORNO  gg  MESE  aaaa -->
       <PartText x="74" y="296" width="56" height="30">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="21" color="#FFFF4034"><Upper><Template>%s<Parameter expression="[DAY_OF_WEEK_S]"/></Template></Upper></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="21" color="[CONFIGURATION.accentColor]"><Upper><Template>%s<Parameter expression="[DAY_OF_WEEK_S]"/></Template></Upper></Font></Text>
       </PartText>
       <PartText x="135" y="291" width="50" height="40">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="30" color="#FF4FF5F0"><Template>%d<Parameter expression="[DAY]"/></Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="30" color="[CONFIGURATION.primaryColor]"><Template>%d<Parameter expression="[DAY]"/></Template></Font></Text>
       </PartText>
       <PartText x="184" y="291" width="64" height="40">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="30" color="#FFD2FFFC"><Upper><Template>%s<Parameter expression="[MONTH_S]"/></Template></Upper></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="30" color="#FFEEEEEE"><Upper><Template>%s<Parameter expression="[MONTH_S]"/></Template></Upper></Font></Text>
       </PartText>
       <PartText x="250" y="291" width="80" height="40">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="30" color="#FFFF4034"><Template>%d<Parameter expression="[YEAR]"/></Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="30" color="[CONFIGURATION.accentColor]"><Template>%d<Parameter expression="[YEAR]"/></Template></Font></Text>
       </PartText>
 
       <!-- Calorie e distanza: stima dai passi (0,04 kcal e 0,75 m per passo) -->
       <PartText x="166" y="338" width="90" height="30">
-        <Text align="END"><Font family="roboto_cond_semibold" size="21" color="#FFFF4034"><Template>%d<Parameter expression="round([STEP_COUNT] * 0.04)"/></Template></Font></Text>
+        <Text align="END"><Font family="roboto_cond_semibold" size="21" color="[CONFIGURATION.accentColor]"><Template>%d<Parameter expression="round([STEP_COUNT] * 0.04)"/></Template></Font></Text>
       </PartText>
       <PartText x="166" y="373" width="90" height="30">
-        <Text align="END"><Font family="roboto_cond_semibold" size="21" color="#FFFF4034"><Template>%d,%d<Parameter expression="floor([STEP_COUNT] * 0.00075)"/><Parameter expression="floor([STEP_COUNT] * 0.0075) % 10"/></Template></Font></Text>
+        <Text align="END"><Font family="roboto_cond_semibold" size="21" color="[CONFIGURATION.accentColor]"><Template>%d,%d<Parameter expression="floor([STEP_COUNT] * 0.00075)"/><Parameter expression="floor([STEP_COUNT] * 0.0075) % 10"/></Template></Font></Text>
       </PartText>
 
       <!-- Meteo: icona in base alla condizione + temperatura -->
       <Group name="weather" x="310" y="347" width="40" height="26">
-        <PartImage x="0" y="0" width="40" height="26">
+        <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
           <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) ? ([WEATHER.IS_DAY] ? 255 : 0) : 0"/>
           <Image resource="w_sun"/>
         </PartImage>
-        <PartImage x="0" y="0" width="40" height="26">
+        <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
           <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) ? ([WEATHER.IS_DAY] ? 0 : 255) : 0"/>
           <Image resource="w_moon"/>
         </PartImage>
-        <PartImage x="0" y="0" width="40" height="26">
+        <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
           <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; ([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12) ? 255 : 0"/>
           <Image resource="w_rain"/>
         </PartImage>
-        <PartImage x="0" y="0" width="40" height="26">
+        <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
           <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; ([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
           <Image resource="w_snow"/>
         </PartImage>
-        <PartImage x="0" y="0" width="40" height="26">
+        <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
           <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.CONDITION] == 9 ? 255 : 0"/>
           <Image resource="w_storm"/>
         </PartImage>
         <!-- nuvoloso, nebbia, foschia, vento, sconosciuto -->
-        <PartImage x="0" y="0" width="40" height="26">
+        <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
           <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; ([WEATHER.CONDITION] == 0 || [WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 || [WEATHER.CONDITION] == 14 || [WEATHER.CONDITION] == 15) ? 255 : 0"/>
           <Image resource="w_cloud"/>
         </PartImage>
       </Group>
       <PartText x="297" y="370" width="70" height="30">
         <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="22" color="#FFD2FFFC"><Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="22" color="#FFEEEEEE"><Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
       </PartText>
       <PartText x="297" y="356" width="70" height="30">
         <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 0 : 255"/>
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="22" color="#FF4FF5F0"><Template>--</Template></Font></Text>
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="22" color="[CONFIGURATION.primaryColor]"><Template>--</Template></Font></Text>
       </PartText>
     </Group>
 
     <!-- ============================== ALWAYS-ON (AMBIENT) ============================== -->
     <Group name="ambient" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255"/>
-      <PartText x="75" y="170" width="300" height="110">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="96" color="#FF2FA6A2"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text>
+      <PartText x="75" y="170" width="300" height="110" alpha="170">
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="96" color="[CONFIGURATION.primaryColor]"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text>
       </PartText>
-      <PartText x="75" y="280" width="300" height="40">
-        <Text align="CENTER"><Font family="roboto_cond_semibold" size="26" color="#FF9A2A22"><Upper><Template>%s  %d  %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font></Text>
+      <PartText x="75" y="280" width="300" height="40" alpha="150">
+        <Text align="CENTER"><Font family="roboto_cond_semibold" size="26" color="[CONFIGURATION.accentColor]"><Upper><Template>%s  %d  %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font></Text>
       </PartText>
     </Group>
   </Scene>

@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">Neon HUD</string>
+    <string name="primary_color_label">Colore principale</string>
+    <string name="accent_color_label">Colore secondario</string>
+    <string name="color_cyan">Ciano</string>
+    <string name="color_red">Rosso</string>
+    <string name="color_orange">Arancione</string>
+    <string name="color_yellow">Giallo</string>
+    <string name="color_green">Verde</string>
+    <string name="color_lime">Lime</string>
+    <string name="color_blue">Blu</string>
+    <string name="color_purple">Viola</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_white">Bianco</string>
 </resources>
