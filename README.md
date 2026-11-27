@@ -6,7 +6,6 @@ Dati in tempo reale:
 - batteria (anello ciano) e battito cardiaco (anello rosso, scala 0-200 bpm; mostra due trattini finché non c'è una misura)
 - passi
 - calorie e distanza **stimate dai passi** (0,04 kcal e 0,75 m per passo; barre piene a 10.000 passi): Watch Face Format non fornisce questi dati
-- meteo: slot complicazione "Meteo" scelto dall'editor (es. l'app meteo dell'orologio); se lasciato vuoto usa il meteo nativo di Wear OS con icona per condizione (sole, luna, nuvole, pioggia, neve, temporale) e temperatura
 - **due colori personalizzabili dall'orologio** (tieni premuto il quadrante → Personalizza): "Colore principale" e "Colore secondario", 10 colori ciascuno (Ciano, Rosso, Arancione, Giallo, Verde, Lime, Blu, Viola, Rosa, Bianco)
 - modalità always-on semplificata (ora e data, colori attenuati)
 

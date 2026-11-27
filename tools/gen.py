@@ -5,7 +5,6 @@ sull'orologio ogni strato viene colorato con tintColor scelto dall'utente.
 
 bg_primary.png  -> decorazioni del colore principale (ciano di default)
 bg_accent.png   -> decorazioni del colore secondario (rosso di default)
-w_*.png         -> icone meteo (colore principale)
 preview.png     -> anteprima con i colori di default e valori di esempio
 preview_alt.png -> anteprima con un'altra coppia di colori (solo controllo)
 
@@ -106,9 +105,8 @@ STP = (332, 0)
 A0, SPAN = 225, 270
 TIME_Y = 251
 DATE_Y = 311
-ROW1 = (76, 342, 290, 372)
-ROW2 = (96, 377, 290, 407)
-WX = (298, 342, 362, 400)
+ROW1 = (76, 342, 374, 372)
+ROW2 = (100, 377, 350, 407)
 WI = (40, 26)
 
 
@@ -208,9 +206,6 @@ def backgrounds():
         La.text(x0 + 26, y0 + 10, label, 11.5, FULL, anchor="lm")
         La.rrect(x0 + 26, y1 - 9, x1 - 10, y1 - 4, 2.5, DIM_A)
         La.text(x1 - 31, y0 + 13, "kcal" if icon == "flame" else "km", 12, FULL, anchor="lm", medium=True)
-    # box meteo (principale)
-    x0, y0, x1, y1 = WX
-    Lp.poly(chamfer_box(x0, y0, x1, y1, 9), A(32), FULL, 2)
     return Lp.render(), La.render()
 
 
@@ -271,13 +266,10 @@ def preview(bp, ba, C1, C2, sample):
     for (x0, y0, x1, y1), val in ((ROW1, f"{kcal}"), (ROW2, f"{int(km)},{int(km * 10) % 10}")):
         L.text(x1 - 34, y0 + 11, val, 21, C2 + (255,), anchor="rm")
         L.rrect(x0 + 26, y1 - 9, x0 + 26 + (x1 - 10 - x0 - 26) * frac, y1 - 4, 2.5, C2 + (255,))
-    x0, y0, x1, y1 = WX
-    L.text((x0 + x1) / 2 + 2, y0 + 43, f"{temp}°", 22, WH + (255,))
     # il Layer di anteprima usa colori veri: componiamo RGB+alpha senza sbiancare
     g = L.im.filter(ImageFilter.GaussianBlur(P(8) / 2))
     g.putalpha(g.getchannel("A").point(lambda v: min(255, int(v * 2.0))))
     im.alpha_composite(Image.alpha_composite(g, L.im).resize((W, W), Image.LANCZOS))
-    im.alpha_composite(tint(wicon("rain"), C1), (int((x0 + x1) / 2 - WI[0] / 2), y0 + 5))
     m = Image.new("L", (W * 4, W * 4), 0); ImageDraw.Draw(m).ellipse([0, 0, W * 4 - 1, W * 4 - 1], fill=255)
     out = Image.new("RGBA", (W, W), (0, 0, 0, 0)); out.paste(im, (0, 0), m.resize((W, W), Image.LANCZOS))
     return out
@@ -285,8 +277,6 @@ def preview(bp, ba, C1, C2, sample):
 
 bp, ba = backgrounds()
 bp.save(f"{OUT}/bg_primary.png"); ba.save(f"{OUT}/bg_accent.png")
-for k in ("sun", "moon", "cloud", "rain", "snow", "storm"):
-    wicon(k).save(f"{OUT}/w_{k}.png")
 SAMPLE = dict(bat=20, hr=168, steps=9000, temp=25, time=(16, 40, 8), date=("VEN", 23, "SET", 2022))
 preview(bp, ba, (79, 245, 240), (255, 64, 52), SAMPLE).save(f"{OUT}/preview.png")
 preview(bp, ba, (57, 255, 120), (255, 149, 0), SAMPLE).save(f"{OUT}/preview_alt.png")

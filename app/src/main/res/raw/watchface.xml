@@ -61,12 +61,12 @@
           <Stroke color="[CONFIGURATION.accentColor]" thickness="10" cap="ROUND"/>
         </Arc>
         <!-- barre calorie / distanza (piene a 10.000 passi) -->
-        <RoundRectangle x="102" y="363" width="178" height="5" cornerRadiusX="2.5" cornerRadiusY="2.5">
-          <Transform target="width" value="178 * clamp([STEP_COUNT] / 10000.0, 0, 1)"/>
+        <RoundRectangle x="102" y="363" width="262" height="5" cornerRadiusX="2.5" cornerRadiusY="2.5">
+          <Transform target="width" value="262 * clamp([STEP_COUNT] / 10000.0, 0, 1)"/>
           <Fill color="[CONFIGURATION.accentColor]"/>
         </RoundRectangle>
-        <RoundRectangle x="122" y="398" width="158" height="5" cornerRadiusX="2.5" cornerRadiusY="2.5">
-          <Transform target="width" value="158 * clamp([STEP_COUNT] / 10000.0, 0, 1)"/>
+        <RoundRectangle x="126" y="398" width="214" height="5" cornerRadiusX="2.5" cornerRadiusY="2.5">
+          <Transform target="width" value="214 * clamp([STEP_COUNT] / 10000.0, 0, 1)"/>
           <Fill color="[CONFIGURATION.accentColor]"/>
         </RoundRectangle>
       </PartDraw>
@@ -123,65 +123,13 @@
       </PartText>
 
       <!-- Calorie e distanza: stima dai passi (0,04 kcal e 0,75 m per passo) -->
-      <PartText x="166" y="338" width="90" height="30">
+      <PartText x="250" y="338" width="90" height="30">
         <Text align="END"><Font family="roboto_cond_semibold" size="21" color="[CONFIGURATION.accentColor]"><Template>%d<Parameter expression="round([STEP_COUNT] * 0.04)"/></Template></Font></Text>
       </PartText>
-      <PartText x="166" y="373" width="90" height="30">
+      <PartText x="226" y="373" width="90" height="30">
         <Text align="END"><Font family="roboto_cond_semibold" size="21" color="[CONFIGURATION.accentColor]"><Template>%d,%d<Parameter expression="floor([STEP_COUNT] * 0.00075)"/><Parameter expression="floor([STEP_COUNT] * 0.0075) % 10"/></Template></Font></Text>
       </PartText>
 
-      <!-- Meteo: slot complicazione modificabile dall'editor.
-           Vuoto = meteo nativo di Wear OS; altrimenti icona + testo della complicazione scelta -->
-      <ComplicationSlot slotId="0" name="WEATHER" displayName="Meteo" x="298" y="342" width="64" height="58" supportedTypes="SHORT_TEXT EMPTY">
-        <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="SHORT_TEXT"/>
-        <BoundingBox x="0" y="0" width="64" height="58"/>
-        <Complication type="SHORT_TEXT">
-          <PartImage x="20" y="5" width="24" height="24" tintColor="[CONFIGURATION.primaryColor]">
-            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
-          </PartImage>
-          <PartText x="0" y="28" width="64" height="30">
-            <Text align="CENTER"><Font family="roboto_cond_semibold" size="21" color="#FFEEEEEE"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
-          </PartText>
-        </Complication>
-        <Complication type="EMPTY">
-          <!-- meteo nativo di Wear OS -->
-          <Group name="weather" x="12" y="5" width="40" height="26">
-            <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
-              <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) ? ([WEATHER.IS_DAY] ? 255 : 0) : 0"/>
-              <Image resource="w_sun"/>
-            </PartImage>
-            <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
-              <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) ? ([WEATHER.IS_DAY] ? 0 : 255) : 0"/>
-              <Image resource="w_moon"/>
-            </PartImage>
-            <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
-              <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; ([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12) ? 255 : 0"/>
-              <Image resource="w_rain"/>
-            </PartImage>
-            <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
-              <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; ([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
-              <Image resource="w_snow"/>
-            </PartImage>
-            <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
-              <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.CONDITION] == 9 ? 255 : 0"/>
-              <Image resource="w_storm"/>
-            </PartImage>
-            <!-- nuvoloso, nebbia, foschia, vento, sconosciuto -->
-            <PartImage x="0" y="0" width="40" height="26" tintColor="[CONFIGURATION.primaryColor]">
-              <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] &amp;&amp; ([WEATHER.CONDITION] == 0 || [WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 || [WEATHER.CONDITION] == 14 || [WEATHER.CONDITION] == 15) ? 255 : 0"/>
-              <Image resource="w_cloud"/>
-            </PartImage>
-          </Group>
-          <PartText x="0" y="28" width="66" height="30">
-            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
-            <Text align="CENTER"><Font family="roboto_cond_semibold" size="22" color="#FFEEEEEE"><Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
-          </PartText>
-          <PartText x="0" y="14" width="66" height="30">
-            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 0 : 255"/>
-            <Text align="CENTER"><Font family="roboto_cond_semibold" size="22" color="[CONFIGURATION.primaryColor]"><Template>--</Template></Font></Text>
-          </PartText>
-        </Complication>
-      </ComplicationSlot>
     </Group>
 
     <!-- ============================== ALWAYS-ON (AMBIENT) ============================== -->
